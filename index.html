@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Get car insurance deals in 8 seconds | InsureMarket</title>
+<meta name="description" content="Compare car insurance quotes from 15+ UAE insurers in under 8 seconds. Get the best rates for your vehicle today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ─── DESIGN TOKENS ─── */
+:root {
+  --or:#FE7333; --or-d:#e5611f;
+  --or-bg:rgba(254,115,51,0.09);
+  --or-ring:rgba(254,115,51,0.18);
+  --or-sh:0 6px 20px rgba(254,115,51,0.26);
+  --nv:#1A1A2E; --nv-l:#252545;
+  --gr:#00A86B; --gr-bg:rgba(0,168,107,0.09);
+  --wh:#FFFFFF;
+  --bg:#F2F2F7;
+  --s1:#F7F7FB; --s2:#E6E6F0; --s3:#D0D0E2;
+  --t1:#1A1A2E; --t2:#5C5C78; --t3:#9898B4;
+  --sh1:0 1px 4px rgba(26,26,46,0.06);
+  --sh2:0 4px 16px rgba(26,26,46,0.09);
+  --sh3:0 12px 32px rgba(26,26,46,0.14);
+  --font:'Urbanist',sans-serif;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --spring:cubic-bezier(0.34,1.56,0.64,1);
+  --r:12px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--t1);-webkit-tap-highlight-color:transparent;}
+button,input,select,textarea{font-family:var(--font);}
+
+/* ── STICKY HEADER ── */
+#site-header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--wh);border-bottom:1px solid var(--s2);
+  transition:box-shadow .3s;
+}
+#site-header.scrolled{box-shadow:var(--sh2);}
+.header-logo{height:30px;}
+@media(min-width:768px){.header-logo{height:38px;}}
+
+/* ── HERO ── */
+.hero-bg{
+  position:relative;overflow:hidden;
+  background:#0A1628;
+}
+/* Bright image layer */
+.hero-bg::after{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:url('https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781035717/ChatGPT_Image_Jun_10_2026_12_08_14_AM_bmjy8z.png') center 35%/cover no-repeat;
+  filter:saturate(1.15) brightness(1.08) contrast(1.03);
+}
+/* Legibility overlay — dark only at top where the headline sits, transparent below */
+.hero-bg::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(8,18,34,0.86) 0%,rgba(8,18,34,0.55) 24%,rgba(8,18,34,0.18) 50%,rgba(8,18,34,0.04) 78%,rgba(8,18,34,0) 100%),
+    radial-gradient(ellipse 70% 50% at 80% 12%,rgba(254,115,51,0.14) 0%,transparent 55%);
+}
+.hero-bg > *{position:relative;z-index:2;}
+
+/* ── LIVE BADGE (gamified road strip) ── */
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,0.45);}50%{box-shadow:0 0 0 5px rgba(37,211,102,0);}}
+/* Flush top strip of the form card (one unified section with the step indicator) */
+.live-badge{
+  display:flex;align-items:center;gap:9px;
+  background:linear-gradient(180deg,#ffffff 0%,#fbfbfe 100%);
+  border-bottom:1px solid var(--s2);
+  padding:0 18px;
+  height:60px;min-height:60px;max-height:60px;
+  overflow:hidden;box-sizing:border-box;position:relative;
+}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#25D366;flex-shrink:0;animation:pulse-dot 2s infinite;margin-bottom:13px;}
+.live-text{font-size:12.5px;color:var(--t2);flex:1;overflow:hidden;line-height:1.35;margin-bottom:13px;}
+.live-text strong{color:var(--nv);font-weight:800;}
+.live-text-inner{display:inline;transition:opacity 0.4s ease;}
+.live-text-inner.hidden{opacity:0;}
+.live-text-inner.visible{opacity:1;}
+/* Gamified road strip */
+.lb-road{
+  position:absolute;bottom:0;left:0;right:0;height:24px;
+  background:linear-gradient(180deg,#ececf3 0%,#e2e2ec 100%);
+  border-top:1px solid #dadae6;overflow:hidden;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,0.04);
+}
+.lb-dashes{
+  position:absolute;top:50%;left:0;width:200%;height:2.5px;border-radius:2px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,0.95) 0px,rgba(255,255,255,0.95) 12px,transparent 12px,transparent 26px);
+  animation:lb-dash-scroll 0.4s linear infinite;transform:translateY(-50%);
+}
+@keyframes lb-dash-scroll{to{transform:translateY(-50%) translateX(-26px);}}
+/* Car drives in once and parks at the right edge */
+.lb-car-wrap{
+  position:absolute;bottom:1px;left:-60px;display:flex;align-items:flex-end;
+  animation:lb-car-run 2.6s cubic-bezier(0.22,0.61,0.36,1) 1 forwards;
+  will-change:left;
+}
+@keyframes lb-car-run{
+  from{left:-60px;}
+  to{left:calc(100% - 54px);}
+}
+
+/* ── HERO CHECKLIST (desktop) ── */
+.hero-checklist{list-style:none;display:none;flex-direction:column;gap:12px;margin-top:4px;}
+.hero-checklist li{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:600;color:rgba(255,255,255,0.92);}
+.hc-tick{
+  width:22px;height:22px;border-radius:50%;background:var(--gr);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(0,168,107,0.35);
+}
+
+/* ── FORM CARD ── */
+.form-card{
+  background:var(--wh);
+  border:1px solid var(--s2);
+  border-radius:16px;
+  box-shadow:var(--sh3);
+  overflow:hidden;
+}
+
+/* ── STEP INDICATOR ── */
+.step-indicator{
+  display:flex;align-items:flex-start;
+  padding:16px 20px 14px;
+  border-bottom:1px solid var(--s2);
+}
+.si-step{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0;}
+.si-circle{
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;border:1.5px solid var(--s3);
+  background:var(--wh);color:var(--t2);transition:all .3s;
+}
+.si-circle.active{background:var(--or);border-color:var(--or);color:#fff;}
+.si-label{font-size:11px;font-weight:700;color:var(--t3);white-space:nowrap;transition:color .3s;}
+.si-label.active{color:var(--or);}
+.si-line{flex:1;height:1.5px;background:var(--s2);margin-top:10px;margin-left:4px;margin-right:4px;}
+
+/* ── SECTION HEADING ── */
+.form-section-h{font-size:16px;font-weight:800;color:var(--nv);margin-bottom:14px;line-height:1.3;}
+
+/* ── VEHICLE TYPE BUTTONS ── */
+.vtype-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.vtype-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 8px;border-radius:10px;
+  border:2px solid var(--s2);background:var(--wh);
+  cursor:pointer;transition:all .22s var(--spring);
+  font-size:14px;font-weight:800;color:var(--nv);
+}
+.vtype-btn:hover{border-color:rgba(254,115,51,.4);}
+.vtype-btn.active{border-color:var(--or);background:var(--or-bg);}
+.vtype-btn span{white-space:nowrap;}
+.vtype-btn img{width:36px;height:30px;object-fit:contain;flex-shrink:0;}
+
+/* ── FLOATING LABEL FIELD ── */
+.fl-field{
+  position:relative;display:flex;align-items:stretch;
+  background:var(--wh);border:1.5px solid var(--s3);
+  border-radius:10px;height:53px;
+  transition:border-color .18s,box-shadow .18s;
+  overflow:visible;
+}
+.fl-field:focus-within{border-color:var(--or);box-shadow:0 0 0 3px var(--or-ring);}
+.fl-field input,.fl-field select{
+  flex:1;border:none;outline:none;background:transparent;
+  padding:18px 12px 6px;font-size:15px;font-weight:600;
+  color:var(--t1);min-width:0;-webkit-appearance:none;appearance:none;
+  font-family:var(--font);
+}
+.fl-field select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239898B4' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;
+  padding-right:36px;cursor:pointer;
+}
+.fl-field input::placeholder{color:transparent;}
+.fl-label{
+  position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  font-size:14px;font-weight:500;color:var(--t3);
+  pointer-events:none;transition:all .2s var(--ease);
+  background:transparent;white-space:nowrap;
+}
+.fl-field:focus-within .fl-label,
+.fl-field.has-value .fl-label{
+  top:8px;transform:none;font-size:11px;color:var(--or);font-weight:700;
+}
+/* Phone prefix variant */
+.fl-prefix{
+  display:flex;align-items:center;padding:18px 0 6px 12px;
+  font-size:15px;font-weight:700;color:var(--t1);flex-shrink:0;gap:6px;
+  border-right:1.5px solid var(--s2);margin-right:2px;padding-right:10px;
+}
+.fl-prefix-flag{font-size:17px;}
+
+/* ── RADIO GROUP ── */
+.radio-group{display:flex;align-items:center;gap:20px;padding-top:4px;}
+.radio-label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;font-weight:700;color:var(--t1);}
+.radio-label input[type=radio]{accent-color:var(--or);width:16px;height:16px;cursor:pointer;}
+
+/* ── SELECT SUFFIX ICON ── */
+.fl-suffix{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  pointer-events:none;color:var(--t3);
+}
+
+/* ── CHECKBOX ── */
+.cb-label{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:12.5px;color:var(--t2);line-height:1.5;cursor:pointer;
+}
+.cb-label input[type=checkbox]{
+  accent-color:var(--or);width:15px;height:15px;flex-shrink:0;margin-top:2px;cursor:pointer;
+}
+
+/* ── SUBMIT BUTTON ── */
+.submit-btn{
+  width:100%;background:var(--or);color:#fff;
+  border-radius:10px;padding:14px 20px;
+  font-size:16px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:var(--or-sh);transition:background .18s,transform .18s;
+  cursor:pointer;border:none;
+}
+.submit-btn:hover{background:var(--or-d);transform:translateY(-1px);}
+.submit-btn:active{transform:scale(.98);}
+
+/* ── FORM GRID ── */
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:600px){.form-grid-2{grid-template-columns:1fr;}}
+
+/* ── HELPER TEXT ── */
+.helper{font-size:11px;color:var(--t3);padding:5px 4px 0;line-height:1.4;}
+
+/* ── PARTNER LOGO GRID ── */
+.partner-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  max-width:1120px;margin:0 auto;
+}
+.partner-tile{
+  background:var(--wh);border:1px solid var(--s2);border-radius:12px;
+  height:64px;display:flex;align-items:center;justify-content:center;
+  padding:10px 12px;box-shadow:var(--sh1);transition:transform .2s var(--spring),box-shadow .2s;
+}
+.partner-tile:hover{transform:translateY(-2px);box-shadow:var(--sh2);}
+.partner-tile img{max-width:100%;max-height:40px;width:auto;height:auto;object-fit:contain;}
+@media(min-width:640px){.partner-grid{grid-template-columns:repeat(4,1fr);}}
+@media(min-width:900px){.partner-grid{grid-template-columns:repeat(6,1fr);gap:14px;}.partner-tile{height:72px;}}
+
+/* ── TRUST STATS GRID ── */
+.trust-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px;margin:0 auto;}
+.trust-stat{border-radius:16px;padding:18px 14px;text-align:center;box-shadow:var(--sh1);border:1.5px solid var(--s2);background:var(--s1);display:flex;flex-direction:column;justify-content:center;}
+.trust-stat .ts-num{font-size:26px;font-weight:900;color:var(--nv);margin-bottom:4px;line-height:1.1;}
+.trust-stat .ts-lbl{font-size:11.5px;color:var(--t2);font-weight:600;line-height:1.35;}
+@media(min-width:768px){
+  .trust-stats{grid-template-columns:repeat(4,1fr);max-width:1120px;gap:16px;}
+  .trust-stat{padding:24px 16px;min-height:140px;}
+  .trust-stat .ts-num{font-size:30px;}
+  .trust-stat .ts-lbl{font-size:13px;}
+}
+
+/* ── REQUIRED ASTERISK / OPTIONAL ── */
+.req-star{color:var(--or);font-weight:800;}
+.fl-opt{font-size:10px;color:var(--t3);font-weight:500;}
+
+/* ── SUCCESS CHECK POP ── */
+@keyframes checkPop{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.success-check{animation:checkPop .5s var(--spring) forwards;}
+
+/* ── VALID FIELD STATE — no green highlight, checkmarks hidden ── */
+.fl-check{display:none !important;}
+
+/* ── ERROR FIELD STATE ── */
+.fl-field.is-error,.search-wrap.is-error .search-input{
+  border-color:#E5484D !important;background:rgba(229,72,77,.05);
+}
+.field-error{
+  font-size:11px;font-weight:600;color:#E5484D;padding:5px 4px 0;
+  display:none;align-items:center;gap:4px;line-height:1.4;
+}
+.field-error.show{display:flex;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.shake{animation:shake .3s var(--ease);}
+
+/* ── TICKER ── */
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-inner{display:flex;animation:ticker 24s linear infinite;width:max-content;}
+.ticker-wrap{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#fff 14%,#fff 86%,transparent);mask:linear-gradient(90deg,transparent,#fff 14%,#fff 86%,transparent);}
+.partner-pill{
+  flex-shrink:0;height:40px;padding:0 18px;
+  background:var(--wh);border:1px solid var(--s2);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:700;color:var(--t2);
+  white-space:nowrap;box-shadow:var(--sh1);
+}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
+.reveal.visible{opacity:1;transform:none;}
+
+/* ── VALUE CARD ── */
+.value-card{
+  background:var(--wh);border-radius:16px;
+  border:1.5px solid var(--s2);padding:20px;
+  box-shadow:var(--sh1);
+  transition:transform .25s var(--spring),box-shadow .25s;
+}
+.value-card:hover{transform:translateY(-3px);box-shadow:var(--sh3);}
+
+/* ── REVIEW CAROUSEL ── */
+.reviews-track{
+  display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px;
+}
+.reviews-track::-webkit-scrollbar{display:none;}
+.review-card{flex:0 0 288px;scroll-snap-align:start;}
+.r-card{background:var(--wh);border:1.5px solid var(--s2);border-radius:16px;padding:18px;box-shadow:var(--sh1);}
+.r-avatar{
+  width:36px;height:36px;border-radius:50%;background:var(--or-bg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;color:var(--or);flex-shrink:0;
+}
+
+/* ── FAQ ── */
+.faq-body{max-height:0;overflow:hidden;transition:max-height .35s var(--ease);}
+.faq-body.open{max-height:300px;}
+.faq-icon{transition:transform .3s var(--ease);}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-card{background:var(--wh);border:1.5px solid var(--s2);border-radius:14px;overflow:hidden;box-shadow:var(--sh1);}
+
+/* ── PROCESS ── */
+.proc-num{
+  width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 10px;font-size:20px;font-weight:800;color:#fff;
+}
+
+/* ── STICKY BOTTOM CTA ── */
+#sticky-cta{
+  position:fixed;bottom:0;left:0;right:0;z-index:99;
+  background:var(--wh);border-top:1px solid var(--s2);
+  padding:10px 16px;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  transform:translateY(100%);transition:transform .4s var(--ease);
+  box-shadow:0 -4px 20px rgba(26,26,46,0.08);
+}
+#sticky-cta.visible{transform:translateY(0);}
+
+/* ── INS HERO CARD ── */
+.ins-hero{
+  background:linear-gradient(135deg,var(--nv) 0%,#252558 100%);
+  border-radius:16px;padding:18px;
+  display:flex;align-items:center;gap:14px;
+  position:relative;overflow:hidden;margin-bottom:18px;
+}
+.ins-hero::before{content:'';position:absolute;right:-20px;top:-20px;width:90px;height:90px;border-radius:50%;background:rgba(254,115,51,0.12);}
+.ins-hero::after{content:'';position:absolute;right:20px;bottom:-28px;width:60px;height:60px;border-radius:50%;background:rgba(254,115,51,0.08);}
+.ins-hero-icon{width:48px;height:48px;background:var(--or);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 18px rgba(254,115,51,0.35);z-index:1;}
+.ins-hero-body{flex:1;z-index:1;}
+.ins-hero-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.5);margin-bottom:2px;}
+.ins-hero-title{font-size:18px;font-weight:900;color:#fff;line-height:1.15;}
+.ins-hero-sub{font-size:11px;color:rgba(255,255,255,.55);margin-top:2px;}
+
+/* ── TRUST ROW ── */
+.trust-row-sm{
+  display:flex;align-items:center;gap:6px;
+  padding:9px 13px;background:var(--wh);
+  border:1px solid var(--s2);border-radius:10px;
+  box-shadow:var(--sh1);margin-top:12px;
+}
+.trust-dot{width:7px;height:7px;border-radius:50%;background:var(--gr);flex-shrink:0;animation:pulse-dot 2s infinite;}
+
+/* ── SEARCH INPUT ── */
+.search-wrap{position:relative;}
+.search-input{
+  width:100%;height:53px;border:1.5px solid var(--s3);border-radius:10px;
+  padding:18px 40px 6px 36px;font-size:15px;font-weight:600;color:var(--t1);
+  background:var(--wh);outline:none;transition:border-color .18s,box-shadow .18s;
+  font-family:var(--font);
+}
+.search-input:focus{border-color:var(--or);box-shadow:0 0 0 3px var(--or-ring);}
+.search-input::placeholder{color:transparent;}
+.search-input:focus::placeholder{color:var(--t3);font-size:13px;font-weight:400;}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--t3);pointer-events:none;}
+.search-label{
+  position:absolute;left:36px;top:50%;transform:translateY(-50%);
+  font-size:14px;font-weight:500;color:var(--t3);
+  pointer-events:none;transition:all .2s var(--ease);
+}
+.search-input:focus ~ .search-label,
+.search-input.has-val ~ .search-label{
+  top:9px;transform:none;font-size:11px;color:var(--or);font-weight:700;
+}
+
+/* Dropdown */
+.search-dropdown{
+  position:absolute;top:calc(100% + 4px);left:0;right:0;
+  background:var(--wh);border:1.5px solid var(--s2);border-radius:10px;
+  box-shadow:var(--sh3);max-height:220px;overflow-y:auto;
+  z-index:50;display:none;scrollbar-width:thin;
+}
+.search-dropdown.open{display:block;}
+.sd-item{
+  padding:11px 14px;font-size:14px;font-weight:600;color:var(--t1);
+  cursor:pointer;transition:background .15s;border-bottom:1px solid var(--s1);
+}
+.sd-item:last-child{border-bottom:none;}
+.sd-item:hover{background:var(--or-bg);color:var(--or);}
+.sd-item .sd-sub{font-size:11px;color:var(--t3);font-weight:400;margin-top:1px;}
+.sd-item.active{background:var(--or-bg);color:var(--or);}
+
+/* ── CAR CASCADING TAG SELECTOR ── */
+.car-field-label{display:block;font-size:11px;font-weight:700;color:var(--or);margin-bottom:7px;}
+.car-select-box{
+  min-height:53px;border:1.5px solid var(--s3);border-radius:10px;background:var(--wh);
+  padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:7px;
+  cursor:text;transition:border-color .18s,box-shadow .18s;position:relative;
+}
+.car-select-box.focused{border-color:var(--or);box-shadow:0 0 0 3px var(--or-ring);}
+.search-wrap.is-error .car-select-box{border-color:#E5484D !important;background:rgba(229,72,77,.05);}
+.car-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  background:#3a6d85;color:#fff;border-radius:20px;
+  padding:7px 9px 7px 14px;font-size:13px;font-weight:700;white-space:nowrap;
+}
+.car-tag-x{
+  width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.28);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;
+  font-size:10px;line-height:1;transition:background .15s;
+}
+.car-tag-x:hover{background:rgba(255,255,255,0.5);}
+.car-tag-input{
+  flex:1;min-width:90px;border:none;outline:none;background:transparent;
+  font-size:15px;font-weight:600;color:var(--t1);font-family:var(--font);padding:6px 2px;
+}
+.car-tag-input::placeholder{color:var(--t3);font-weight:400;font-size:14px;}
+
+/* ── CUSTOM DROPDOWN (cdd) ── */
+.cdd{position:relative;}
+.cdd-input{
+  width:100%;height:53px;border:1.5px solid var(--s3);border-radius:10px;
+  padding:18px 38px 6px 14px;font-size:15px;font-weight:600;color:var(--t1);
+  background:var(--wh);outline:none;transition:border-color .18s,box-shadow .18s;
+  font-family:var(--font);cursor:pointer;
+}
+.cdd-input:focus{border-color:var(--or);box-shadow:0 0 0 3px var(--or-ring);}
+.cdd-input::placeholder{color:transparent;}
+.cdd-label{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  font-size:14px;font-weight:500;color:var(--t3);pointer-events:none;
+  transition:all .2s var(--ease);white-space:nowrap;
+}
+.cdd-input:focus ~ .cdd-label,
+.cdd.has-value .cdd-label{top:9px;transform:none;font-size:11px;color:var(--or);font-weight:700;}
+.cdd-chevron{position:absolute;right:13px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--t3);transition:transform .25s var(--ease);}
+.cdd.open .cdd-chevron{transform:translateY(-50%) rotate(180deg);}
+.cdd.is-error .cdd-input{border-color:#E5484D;background:rgba(229,72,77,.05);}
+
+@media(min-width:1024px){
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  .hero-text-col{padding-top:16px;}
+  .review-card{flex:0 0 340px;}
+  .hero-checklist{display:flex;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════
+     STICKY HEADER
+════════════════════════════ -->
+<header id="site-header">
+  <div style="max-width:1120px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between;">
+    <a href="/" style="display:flex;align-items:center;">
+      <img src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1778746527/download_u1mf4u.webp"
+           alt="insuranceMARKET.ae — Google 4.8/5 Rating, 26,000+ Reviews"
+           class="header-logo" width="828" height="140"
+           style="width:auto;display:block;">
+    </a>
+    <a href="tel:+97143888888"
+       style="display:flex;align-items:center;gap:7px;background:var(--or);color:#fff;border-radius:22px;padding:9px 16px;font-size:12px;font-weight:800;text-decoration:none;box-shadow:var(--or-sh);">
+      <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      Call Now
+    </a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════
+     HERO + FORM
+════════════════════════════ -->
+<section class="hero-bg" style="padding-top:56px;">
+  <div style="max-width:1120px;margin:0 auto;padding:28px 16px 36px;" class="hero-grid">
+
+    <!-- LEFT: Hero copy -->
+    <div class="hero-text-col" style="margin-bottom:24px;">
+
+      <h1 style="font-size:clamp(22px,5vw,42px);font-weight:900;color:#fff;line-height:1.2;margin-bottom:14px;">
+        Get Car Insurance Deals in Under<br><span style="color:var(--or);">8 Seconds</span>
+      </h1>
+
+      <!-- Checklist (desktop) -->
+      <ul class="hero-checklist">
+        <li><span class="hc-tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Instant quotes from leading insurers.</li>
+        <li><span class="hc-tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Dedicated claims support.</li>
+        <li><span class="hc-tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>24-hour roadside assistance.</li>
+        <li><span class="hc-tick"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Comprehensive or third party coverage.</li>
+      </ul>
+
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div id="form-wrapper">
+      <div class="form-card">
+
+        <!-- Live badge (top strip of the form card) -->
+        <div class="live-badge">
+          <div class="live-dot"></div>
+          <div class="live-text" id="live-text-rotator">
+            <span class="live-text-inner visible" id="live-text-span" style="opacity: 1;"><strong>26,000+</strong> verified Google reviews &nbsp;·&nbsp; 4.8 / 5 rating</span>
+          </div>
+          <!-- Gamified road strip -->
+          <div class="lb-road">
+            <div class="lb-dashes"></div>
+            <div class="lb-car-wrap">
+              <svg width="50" height="22" viewBox="0 0 50 22" fill="none" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+                <ellipse cx="25" cy="21.5" rx="20" ry="1.5" fill="rgba(0,0,0,0.10)"></ellipse>
+                <rect x="2" y="11" width="46" height="8" rx="3" fill="#FE7333"></rect>
+                <path d="M13 11 C14.5 6 17 3.5 20 3.5 H34 C37 3.5 39.5 6 41 11Z" fill="#E86520"></path>
+                <path d="M36.5 11 L40 4.5 L41.5 11Z" fill="#C5E8F8" opacity="0.9"></path>
+                <path d="M14.5 11 L17 4.5 H20 L20 11Z" fill="#C5E8F8" opacity="0.9"></path>
+                <rect x="20.5" y="4" width="15" height="7" rx="0.5" fill="#C5E8F8" opacity="0.9"></rect>
+                <line x1="28" y1="4" x2="28" y2="11" stroke="#D05B18" stroke-width="0.9"></line>
+                <line x1="28" y1="11" x2="28" y2="19" stroke="#D05B18" stroke-width="0.8" opacity="0.4"></line>
+                <circle cx="12" cy="19" r="4" fill="#1e1e2e"></circle>
+                <circle cx="12" cy="19" r="2.2" fill="#3a3a4e"></circle>
+                <circle cx="12" cy="19" r="0.9" fill="#666"></circle>
+                <circle cx="38" cy="19" r="4" fill="#1e1e2e"></circle>
+                <circle cx="38" cy="19" r="2.2" fill="#3a3a4e"></circle>
+                <circle cx="38" cy="19" r="0.9" fill="#666"></circle>
+                <rect x="46" y="13" width="3" height="4.5" rx="1.5" fill="#c85010"></rect>
+                <rect x="46.5" y="13.5" width="3.5" height="2" rx="1" fill="#FFE566"></rect>
+                <rect x="49" y="14" width="9" height="1.5" rx="0.8" fill="#FFE566" opacity="0.18"></rect>
+                <rect x="1.5" y="13.5" width="3" height="2" rx="1" fill="#FF3B30"></rect>
+                <circle cx="-4" cy="18.5" r="2.2" fill="rgba(160,160,175,0.28)"></circle>
+                <circle cx="-9" cy="17.5" r="1.6" fill="rgba(160,160,175,0.18)"></circle>
+                <circle cx="-14" cy="16.5" r="1" fill="rgba(160,160,175,0.10)"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step indicator -->
+        <div class="step-indicator">
+          <div class="si-step">
+            <div class="si-circle active">1</div>
+            <span class="si-label active">Fill Form</span>
+          </div>
+          <div class="si-line"></div>
+          <div class="si-step">
+            <div class="si-circle">2</div>
+            <span class="si-label">Get Quote</span>
+          </div>
+          <div class="si-line"></div>
+          <div class="si-step">
+            <div class="si-circle">3</div>
+            <span class="si-label">Choose Plan</span>
+          </div>
+        </div>
+
+        <!-- Form body -->
+        <div style="padding:18px 16px 20px;">
+
+          <!-- ① Vehicle Registration Type -->
+          <p class="form-section-h">Vehicle registration type</p>
+          <div class="vtype-grid" style="margin-bottom:20px;">
+            <button type="button" class="vtype-btn active" id="btn-personal" onclick="setVType('personal')">
+              <img src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1778650610/insurancemarket-carinsurance-alfredwithcarholdingemiratesid_fhabgw.webp"
+                   alt="" loading="lazy" style="width:32px;height:26px;object-fit:contain;flex-shrink:0;">
+              <span>Personal Car</span>
+            </button>
+            <button type="button" class="vtype-btn" id="btn-company" onclick="setVType('company')">
+              <img src="https://res.cloudinary.com/dro8moi1o/image/upload/e_bgremoval/q_auto/f_auto/v1778675480/ChatGPT_Image_May_13_2026_04_31_07_PM_czai9v.png"
+                   alt="" loading="lazy" style="width:32px;height:26px;object-fit:contain;flex-shrink:0;">
+              <span>Company Car</span>
+            </button>
+          </div>
+
+          <!-- ② Vehicle Details -->
+          <p class="form-section-h">Your Vehicle Details</p>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px;">
+
+            <!-- Make → Model → Trim (cascading tag selector) -->
+            <div>
+              <label class="car-field-label">Enter your make, model &amp; trim <span class="req-star">*</span></label>
+              <div class="search-wrap" id="model-wrap">
+                <div class="car-select-box" id="car-select-box" onmousedown="carBoxFocus(event)">
+                  <span id="car-tags" style="display:contents"></span>
+                  <input type="text" id="car-model-input" name="vehicle" class="car-tag-input"
+                         autocomplete="off" aria-label="Vehicle make, model and trim" placeholder="Select make…"
+                         oninput="carFilter(this.value)" onfocus="carOpen()" onblur="carBlur()" onkeydown="carKey(event)">
+                </div>
+                <div class="search-dropdown" id="model-dropdown"></div>
+              </div>
+              <p class="field-error" id="model-error">⚠ Please select your vehicle</p>
+            </div>
+
+            <!-- Year -->
+            <div>
+              <div class="cdd" id="year-field" data-cdd="year">
+                <input type="text" id="vehicle-year" name="year" class="cdd-input" autocomplete="off" placeholder=" "
+                       oninput="cddFilter('year',this.value)" onfocus="cddOpen('year')" onblur="cddBlur('year')" onkeydown="cddKey('year',event)">
+                <label class="cdd-label">Model year <span class="req-star">*</span></label>
+                <span class="cdd-chevron"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+                <span class="fl-check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div class="search-dropdown" id="year-list"></div>
+              </div>
+              <p class="field-error" id="year-error">⚠ Select a year</p>
+            </div>
+
+            <!-- Vehicle specification (single row) -->
+            <div style="display:flex;align-items:center;gap:18px;">
+              <label style="font-size:12px;font-weight:700;color:var(--t2);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px;white-space:nowrap;">Vehicle specification</label>
+              <div class="radio-group" style="padding-top:0;">
+                <label class="radio-label"><input type="radio" name="spec" value="gcc" checked> GCC</label>
+                <label class="radio-label"><input type="radio" name="spec" value="non-gcc"> Non-GCC</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ③ Personal Information -->
+          <p class="form-section-h">Your Personal Details</p>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:18px;">
+
+            <!-- Phone (PRIMARY, required) — full width, top priority -->
+            <div>
+              <div class="fl-field" id="phone-field" style="overflow:hidden;">
+                <div class="fl-prefix"><span class="fl-prefix-flag">🇦🇪</span><span style="font-size:13px;font-weight:700;color:var(--t1);">+971</span></div>
+                <input type="tel" id="phone" name="mobileNo" inputmode="numeric" autocomplete="tel-national"
+                       placeholder="50 123 4567" required
+                       style="padding:10px 12px;font-size:15px;font-weight:600;"
+                       oninput="onPhoneInput(this)" maxlength="11">
+                <span class="fl-check" style="right:12px;"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+              <p class="field-error" id="phone-error">⚠ Enter a valid UAE mobile number</p>
+            </div>
+
+            <!-- Name + Email -->
+            <div class="form-grid-2">
+              <div>
+                <div class="fl-field" id="name-field">
+                  <input type="text" id="full-name" name="fullName" placeholder=" "
+                         oninput="onFieldChange(this,'name-field')" autocomplete="name">
+                  <label class="fl-label">Name</label>
+                  <span class="fl-check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+              <div>
+                <div class="fl-field" id="email-field">
+                  <input type="email" id="email" name="email" placeholder=" " inputmode="email"
+                         oninput="onFieldChange(this,'email-field')" autocomplete="email">
+                  <label class="fl-label">Email</label>
+                  <span class="fl-check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Nationality + DOB -->
+            <div class="form-grid-2">
+              <div>
+                <div class="cdd" id="nationality-field" data-cdd="nationality">
+                  <input type="text" id="nationality" name="nationality" class="cdd-input" autocomplete="off" placeholder=" "
+                         oninput="cddFilter('nationality',this.value)" onfocus="cddOpen('nationality')" onblur="cddBlur('nationality')" onkeydown="cddKey('nationality',event)">
+                  <label class="cdd-label">Your nationality</label>
+                  <span class="cdd-chevron"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+                  <span class="fl-check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <div class="search-dropdown" id="nationality-list"></div>
+                </div>
+              </div>
+              <div>
+                <div class="fl-field has-value" id="dob-field">
+                  <input type="date" id="dob" name="dob" autocomplete="bday"
+                         oninput="onFieldChange(this,'dob-field')" style="cursor:pointer;color:var(--t1);">
+                  <label class="fl-label" style="left:12px;">Date of birth</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Emirate + License -->
+            <div class="form-grid-2">
+              <div>
+                <div class="cdd" id="emirate-field" data-cdd="emirate">
+                  <input type="text" id="emirate" name="emirateOfRegistration" class="cdd-input" autocomplete="off" placeholder=" "
+                         oninput="cddFilter('emirate',this.value)" onfocus="cddOpen('emirate')" onblur="cddBlur('emirate')" onkeydown="cddKey('emirate',event)">
+                  <label class="cdd-label">Emirate of registration</label>
+                  <span class="cdd-chevron"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+                  <span class="fl-check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <div class="search-dropdown" id="emirate-list"></div>
+                </div>
+              </div>
+              <div>
+                <div class="cdd" id="license-field" data-cdd="license">
+                  <input type="text" id="license-held" name="uaeLicenseHeldFor" class="cdd-input" autocomplete="off" placeholder=" "
+                         oninput="cddFilter('license',this.value)" onfocus="cddOpen('license')" onblur="cddBlur('license')" onkeydown="cddKey('license',event)">
+                  <label class="cdd-label">UAE license held for</label>
+                  <span class="cdd-chevron"><svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
+                  <span class="fl-check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.3 2.3 4.7-4.8" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <div class="search-dropdown" id="license-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkboxes -->
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+            <label class="cb-label">
+              <input type="checkbox" id="marketing-cb" name="receiveMarketingUpdates">
+              <span>I'd like to receive offers &amp; promotions from InsuranceMarket.ae</span>
+            </label>
+          </div>
+
+          <!-- Submit -->
+          <button type="button" class="submit-btn" id="submit-btn" onclick="submitForm()">
+            <span>Get your quotes now</span>
+            <svg fill="currentColor" viewBox="0 0 24 24" width="20" height="20"><path fill="none" d="M0 0h24v24H0z"/><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+          </button>
+          <p style="text-align:center;font-size:11px;color:var(--t3);margin-top:10px;"><span class="req-star">*</span> Required fields · Takes under 60 seconds</p>
+
+        </div><!-- /form body -->
+
+        <!-- SUCCESS STATE (hidden, kept in DOM) -->
+        <div id="success-state" style="display:none;text-align:center;padding:40px 24px;">
+          <div class="success-check" style="width:72px;height:72px;background:var(--gr-bg);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="18" fill="var(--gr)"/><path d="M10 18l6 6 10-10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 style="font-size:20px;font-weight:900;color:var(--nv);margin-bottom:8px;">Quotes Requested! ✓</h3>
+          <p style="font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:24px;">
+            Our advisor will contact you within <strong style="color:var(--nv);">15 minutes</strong> with personalised quotes from top UAE insurers.
+          </p>
+          <a href="tel:+97143888888"
+             style="display:flex;align-items:center;justify-content:center;gap:7px;background:var(--or);color:#fff;font-size:15px;font-weight:800;padding:14px;border-radius:12px;text-decoration:none;box-shadow:var(--or-sh);">
+            📞 Call Us Now
+          </a>
+        </div>
+
+
+      </div><!-- /form-card -->
+    </div><!-- /form-wrapper -->
+
+    <!-- Trust badges — below form, single row -->
+    <div style="grid-column:1/-1;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;padding-top:6px;padding-bottom:8px;gap:8px;">
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <div>
+          <div style="font-size:12px;font-weight:800;color:#fff;white-space:nowrap;">4.8 Rating</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.5);white-space:nowrap;">Google Reviews</div>
+        </div>
+      </div>
+      <div style="width:1px;height:28px;background:rgba(255,255,255,.15);flex-shrink:0;"></div>
+      <div style="flex-shrink:0;">
+        <div style="font-size:12px;font-weight:800;color:#fff;white-space:nowrap;">100,000+</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.5);white-space:nowrap;">Drivers Served</div>
+      </div>
+      <div style="width:1px;height:28px;background:rgba(255,255,255,.15);flex-shrink:0;"></div>
+      <div style="flex-shrink:0;">
+        <div style="font-size:12px;font-weight:800;color:#fff;white-space:nowrap;">15+</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.5);white-space:nowrap;">Insurance Partners</div>
+      </div>
+    </div>
+
+  </div><!-- /hero-grid -->
+</section>
+
+<!-- ═══════════════════════════
+     TRUST STATS
+════════════════════════════ -->
+<section style="padding:32px 0;background:var(--wh);border-bottom:1px solid var(--s2);">
+  <div style="max-width:1120px;margin:0 auto;padding:0 16px;">
+    <div class="reveal" style="text-align:center;margin-bottom:24px;">
+      <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3);margin-bottom:4px;">Trusted Across the UAE</p>
+      <h2 style="font-size:clamp(20px,4vw,28px);font-weight:900;color:var(--nv);">Why 100,000+ Residents Choose Us</h2>
+    </div>
+    <div class="trust-stats reveal">
+      <div class="trust-stat" style="background:var(--s1);">
+        <div class="ts-num" style="color:var(--nv);">100K+</div>
+        <div class="ts-lbl">Drivers Served</div>
+      </div>
+      <div class="trust-stat" style="background:var(--or-bg);border-color:rgba(254,115,51,.2);">
+        <div class="ts-num" style="color:var(--or);">30+ Yrs</div>
+        <div class="ts-lbl">Of UAE insurance experience</div>
+      </div>
+      <div class="trust-stat" style="background:var(--gr-bg);border-color:rgba(0,168,107,.2);">
+        <div class="ts-num" style="color:var(--gr);">40+</div>
+        <div class="ts-lbl">Insurance companies partnered</div>
+      </div>
+      <div class="trust-stat" style="background:var(--s1);">
+        <div class="ts-num" style="color:var(--nv);font-size:22px;">myAlfred</div>
+        <div class="ts-lbl">Exclusive premium membership access</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════
+     PARTNER LOGOS
+════════════════════════════ -->
+<section style="padding:22px 0;background:var(--bg);border-bottom:1px solid var(--s2);">
+  <div style="text-align:center;margin-bottom:20px;padding:0 16px;max-width:760px;margin-left:auto;margin-right:auto;" class="reveal">
+    <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3);margin-bottom:10px;">Our Insurance Partners</p>
+    <p style="font-size:13.5px;color:var(--t2);line-height:1.65;">Established in 1995, InsuranceMarket.ae stands as a beacon of trust and excellence in Dubai and the UAE insurance sector. With our esteemed partnerships and stellar reputation, we proudly present you with superior coverage options and exclusive benefits, guaranteeing optimal value in the market.</p>
+  </div>
+  <div style="padding:0 16px;" class="reveal">
+    <div class="partner-grid">
+      <div class="partner-tile"><img loading="lazy" alt="Watania Takaful" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038756/watania-takaful_jmtz4h.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Takaful" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038756/takaful_f1o0g5.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Union Insurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038756/union_hdar3q.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Tokio Marine" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038756/tokio-marine_gdilzs.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Sukoon" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038756/sukoon_s935y6.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Salama" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038756/salama_iwxwju.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="RSA" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038756/rsa_chlnye.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="QIC" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038756/qic_2_pmvq6e.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="RAK Insurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038756/rak_mmcljb.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Oriental Insurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038755/oriental_ctrcps.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Orient Insurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038755/orient_nmyqhy.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Oman Insurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038755/oman_m0lxe4.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="NGI" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038755/ngi_ietlbq.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="New India Assurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038755/new-india-assurance_aotnfi.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="New India Assurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038755/new-india-alt_tpmwpn.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="GIG" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038755/gig_h0kssa.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Fidelity United" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038755/fidelity-united_vn9uxk.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Emaar Takaful" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038755/emaar-takaful_ssa0rg.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Emirates Insurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038755/emirates_svnuvq.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Allied Insurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038754/allied_qj4bvx.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="DNI" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038754/dni_v0tjkd.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="AWNIC" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038754/awnic_dahcwf.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Arabian Scandinavian Insurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038754/arabian-scandinavian_sx1txt.webp"></div>
+      <div class="partner-tile"><img loading="lazy" alt="Adamjee Insurance" src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1781038754/adamjee_tlqe9z.webp"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════
+     REVIEWS
+════════════════════════════ -->
+<section style="padding:48px 0;background:var(--wh);">
+  <div style="max-width:1120px;margin:0 auto;">
+    <div class="reveal" style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;padding:0 16px;">
+      <div>
+        <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--or);margin-bottom:4px;">Reviews</p>
+        <h2 style="font-size:clamp(20px,4vw,26px);font-weight:900;color:var(--nv);">What Our Customers Say</h2>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button onclick="scrollReviews(-1)" style="width:36px;height:36px;border-radius:10px;background:var(--wh);border:1.5px solid var(--s2);color:var(--t2);display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:var(--sh1);cursor:pointer;">←</button>
+        <button onclick="scrollReviews(1)" style="width:36px;height:36px;border-radius:10px;background:var(--wh);border:1.5px solid var(--s2);color:var(--t2);display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:var(--sh1);cursor:pointer;">→</button>
+      </div>
+    </div>
+    <div class="reviews-track" id="reviews-track" style="padding:0 16px 8px;">
+      <div class="review-card"><div class="r-card">
+        <div style="color:var(--or);font-size:12px;margin-bottom:10px;">★★★★★</div>
+        <p style="font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:14px;">"Got 6 quotes in 2 minutes. Saved almost AED 800 on my renewal. The advisor was incredibly helpful."</p>
+        <div style="display:flex;align-items:center;gap:10px;"><div class="r-avatar">A</div><div><p style="font-size:13px;font-weight:700;color:var(--nv);">Ahmed Al Rashidi</p><p style="font-size:11px;color:var(--t3);">Dubai · Toyota Land Cruiser</p></div></div>
+      </div></div>
+      <div class="review-card"><div class="r-card">
+        <div style="color:var(--or);font-size:12px;margin-bottom:10px;">★★★★★</div>
+        <p style="font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:14px;">"Within 10 minutes I had 4 comprehensive quotes. Very professional and fast team."</p>
+        <div style="display:flex;align-items:center;gap:10px;"><div class="r-avatar">S</div><div><p style="font-size:13px;font-weight:700;color:var(--nv);">Sara Mohammed</p><p style="font-size:11px;color:var(--t3);">Abu Dhabi · BMW X5</p></div></div>
+      </div></div>
+      <div class="review-card"><div class="r-card">
+        <div style="color:var(--or);font-size:12px;margin-bottom:10px;">★★★★☆</div>
+        <p style="font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:14px;">"Very fast and transparent. No hidden fees. Will definitely renew through InsureMarket again."</p>
+        <div style="display:flex;align-items:center;gap:10px;"><div class="r-avatar">R</div><div><p style="font-size:13px;font-weight:700;color:var(--nv);">Rajan Mehta</p><p style="font-size:11px;color:var(--t3);">Sharjah · Honda Accord</p></div></div>
+      </div></div>
+      <div class="review-card"><div class="r-card">
+        <div style="color:var(--or);font-size:12px;margin-bottom:10px;">★★★★★</div>
+        <p style="font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:14px;">"Switched insurers after 5 years. Saved AED 1,200 and got better coverage. Highly recommend."</p>
+        <div style="display:flex;align-items:center;gap:10px;"><div class="r-avatar">F</div><div><p style="font-size:13px;font-weight:700;color:var(--nv);">Fatima Al Zaabi</p><p style="font-size:11px;color:var(--t3);">Ajman · Nissan Patrol</p></div></div>
+      </div></div>
+    </div>
+
+    <!-- Inline CTA after reviews (highest-trust moment) -->
+    <div class="reveal" style="text-align:center;margin-top:24px;padding:0 16px;">
+      <button onclick="scrollToForm()" class="submit-btn" style="max-width:320px;margin:0 auto;">
+        Join 100,000+ Drivers — Get My Quotes →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════
+     FAQ
+════════════════════════════ -->
+<section style="padding:48px 0;background:var(--bg);">
+  <div style="max-width:720px;margin:0 auto;padding:0 16px;">
+    <div class="reveal" style="text-align:center;margin-bottom:24px;">
+      <p style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--or);margin-bottom:4px;">FAQ</p>
+      <h2 style="font-size:clamp(20px,4vw,26px);font-weight:900;color:var(--nv);">Common Questions</h2>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="faq-item faq-card reveal">
+        <button onclick="toggleFaq(this)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:none;border:none;cursor:pointer;border-bottom:1px solid transparent;">
+          <span style="font-size:14px;font-weight:700;color:var(--nv);text-align:left;">Is this service really free?</span>
+          <svg class="faq-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--t3)" stroke-width="2.5" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-body"><p style="padding:4px 16px 14px;font-size:13px;color:var(--t2);line-height:1.65;">Yes, completely free. We earn a commission from insurers when you purchase a policy — you pay nothing extra.</p></div>
+      </div>
+      <div class="faq-item faq-card reveal">
+        <button onclick="toggleFaq(this)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:none;border:none;cursor:pointer;">
+          <span style="font-size:14px;font-weight:700;color:var(--nv);text-align:left;">How quickly will I receive quotes?</span>
+          <svg class="faq-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--t3)" stroke-width="2.5" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-body"><p style="padding:4px 16px 14px;font-size:13px;color:var(--t2);line-height:1.65;">Within minutes of submitting. Our advisors are available 8am–8pm, 7 days a week.</p></div>
+      </div>
+      <div class="faq-item faq-card reveal">
+        <button onclick="toggleFaq(this)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:none;border:none;cursor:pointer;">
+          <span style="font-size:14px;font-weight:700;color:var(--nv);text-align:left;">What documents do I need?</span>
+          <svg class="faq-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--t3)" stroke-width="2.5" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-body"><p style="padding:4px 16px 14px;font-size:13px;color:var(--t2);line-height:1.65;">Emirates ID, driving licence, vehicle registration card (Mulkiya), and current policy if renewing.</p></div>
+      </div>
+      <div class="faq-item faq-card reveal">
+        <button onclick="toggleFaq(this)" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:none;border:none;cursor:pointer;">
+          <span style="font-size:14px;font-weight:700;color:var(--nv);text-align:left;">Is my personal data safe?</span>
+          <svg class="faq-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="var(--t3)" stroke-width="2.5" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </button>
+        <div class="faq-body"><p style="padding:4px 16px 14px;font-size:13px;color:var(--t2);line-height:1.65;">All data is SSL-encrypted and we comply with UAE data protection regulations. We never share your data without consent.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════
+     FOOTER
+════════════════════════════ -->
+<footer style="background:var(--nv);padding:36px 0 20px;">
+  <div style="max-width:1120px;margin:0 auto;padding:0 16px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px;">
+      <div>
+        <div style="margin-bottom:12px;">
+          <img src="https://res.cloudinary.com/dro8moi1o/image/upload/q_auto/f_auto/v1778746527/download_u1mf4u.webp"
+               alt="insuranceMARKET.ae" loading="lazy" width="828" height="140"
+               style="height:34px;width:auto;display:block;background:#fff;border-radius:8px;padding:6px 10px;">
+        </div>
+        <p style="font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.65;margin-bottom:8px;">UAE's leading car insurance comparison platform. Licensed by UAE Insurance Authority.</p>
+        <a href="tel:+97143888888" style="font-size:12px;color:rgba(255,255,255,.7);text-decoration:none;font-weight:700;">📞 04 388 8888</a>
+      </div>
+      <div>
+        <p style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.3);margin-bottom:12px;">Quick Links</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="#" style="font-size:12.5px;color:rgba(255,255,255,.55);text-decoration:none;font-weight:600;">Car Insurance</a>
+          <a href="#" style="font-size:12.5px;color:rgba(255,255,255,.55);text-decoration:none;font-weight:600;">About Us</a>
+          <a href="#" style="font-size:12.5px;color:rgba(255,255,255,.55);text-decoration:none;font-weight:600;">Privacy Policy</a>
+          <a href="#" style="font-size:12.5px;color:rgba(255,255,255,.55);text-decoration:none;font-weight:600;">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+      <p style="font-size:11px;color:rgba(255,255,255,.4);">© 2025 InsureMarket UAE. Licensed by UAE Insurance Authority.</p>
+      <div style="display:flex;align-items:center;gap:10px;font-size:11px;color:rgba(255,255,255,.4);">
+        <span>🇦🇪 UAE</span>
+        <a href="#" style="color:rgba(255,255,255,.4);text-decoration:none;">العربية</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════
+     STICKY BOTTOM CTA
+════════════════════════════ -->
+<div id="sticky-cta">
+  <div style="max-width:600px;margin:0 auto;">
+    <p style="text-align:center;font-size:12px;font-weight:700;color:var(--nv);margin-bottom:8px;">Get Car Insurance Deals in Under 8 Seconds</p>
+    <button onclick="stickyCtaClick()" class="submit-btn">
+      Get My Quotes →
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     JAVASCRIPT
+════════════════════════════ -->
+<script>
+/* ── LIVE BADGE ROTATION + CAR REPLAY ── */
+const liveMessages = [
+  '<strong>26,000+</strong> verified Google reviews &nbsp;·&nbsp; 4.8 / 5 rating',
+  '<strong>Instant</strong> quotes from leading insurers',
+  '<strong>Dedicated</strong> claims support, 7 days a week',
+  '<strong>24-hour</strong> roadside assistance available',
+];
+/* Car drives in once, parks at the right, then the road stops too */
+(function(){
+  const carWrap = document.querySelector('.lb-car-wrap');
+  const dashes = document.querySelector('.lb-dashes');
+  if (carWrap && dashes) {
+    carWrap.addEventListener('animationend', () => { dashes.style.animationPlayState = 'paused'; });
+  }
+})();
+
+let liveIdx = 0;
+const liveSpan = document.getElementById('live-text-span');
+
+if (liveSpan) {
+  setInterval(() => {
+    liveIdx = (liveIdx + 1) % liveMessages.length;
+    liveSpan.classList.remove('visible');
+    liveSpan.classList.add('hidden');
+    setTimeout(() => {
+      liveSpan.innerHTML = liveMessages[liveIdx];
+      liveSpan.classList.remove('hidden');
+      liveSpan.classList.add('visible');
+    }, 420);
+  }, 3200);
+}
+
+/* ── VEHICLE TYPE ── */
+let vtype = 'personal';
+function setVType(t) {
+  vtype = t;
+  document.getElementById('btn-personal').classList.toggle('active', t === 'personal');
+  document.getElementById('btn-company').classList.toggle('active', t === 'company');
+  trackEvent('vehicle_type_selected', t);
+}
+
+/* ── CAR CASCADE (Make → Model → Trim, tag-based) ── */
+const VEHICLES = {
+  'Toyota': { 'Land Cruiser':['GXR 3.5L V6','VXR 3.5L V6','VXR 5.7L V8'], 'Prado':['VXL 4.0L V6','TXL 2.7L'], 'Camry':['GL 2.5L','SE 3.5L'], 'Corolla':['XLI 1.6L','SE 2.0L'], 'RAV4':['EX 2.5L','VXR 2.5L'], 'Yaris':['1.5L SE','1.3L'], 'Fortuner':['EXR 4.0L','GXR 2.7L'], 'Hilux':['GLX 2.4L','Adventure 4.0L'] },
+  'Nissan': { 'Patrol':['SE 4.0L V6','LE 5.6L V8','Platinum 5.6L'], 'X-Trail':['2.5L S','2.5L SV'], 'Altima':['2.5L S','2.5L SV'], 'Sunny':['1.6L S','1.6L SV'], 'Kicks':['1.6L S'], 'Patrol Safari':['4.8L'] },
+  'Mitsubishi': { 'Pajero':['2.4L: 5 Seater','3.0L: 7 Seater','3.8L GLS'], 'Outlander':['2.4L','3.0L'], 'Montero Sport':['3.0L GLS'], 'Lancer':['1.6L','2.0L'], 'ASX':['2.0L'] },
+  'Honda': { 'CR-V':['2.0L LX','1.5L Turbo'], 'Accord':['2.0L','1.5L Turbo'], 'Civic':['1.6L','2.0L'], 'Pilot':['3.5L'] },
+  'Kia': { 'Sportage':['2.0L LX','1.6T GT'], 'Sorento':['2.5L','3.5L'], 'Cerato':['1.6L','2.0L'], 'Picanto':['1.2L'] },
+  'Hyundai': { 'Tucson':['2.0L GL','1.6 Turbo'], 'Santa Fe':['2.4L','3.5L'], 'Elantra':['1.6L','2.0L'], 'Creta':['1.5L','1.6L'] },
+  'BMW': { 'X5':['xDrive40i','xDrive50i'], '5 Series':['520i','530i'], '3 Series':['320i','330i'], 'X3':['xDrive30i'] },
+  'Mercedes-Benz': { 'GLE':['450 4MATIC','350'], 'E-Class':['E200','E300'], 'C-Class':['C200','C300'], 'S-Class':['S500'] },
+  'Audi': { 'Q7':['45 TFSI','55 TFSI'], 'Q5':['45 TFSI'], 'A6':['45 TFSI'], 'A4':['40 TFSI'] },
+  'Lexus': { 'LX':['600 3.5L','570'], 'RX':['350','450h'], 'ES':['300h','350'], 'NX':['350'] },
+  'Land Rover': { 'Range Rover':['HSE 3.0L','Autobiography'], 'Defender':['110 P400'], 'Discovery':['3.0L'] },
+  'Ford': { 'Explorer':['2.3L XLT','3.0L'], 'Expedition':['3.5L'], 'Mustang':['2.3L','5.0L GT'], 'Edge':['2.0L'] },
+  'Chevrolet': { 'Tahoe':['5.3L LT'], 'Malibu':['1.5L','2.0L'], 'Captiva':['1.5L'], 'Trailblazer':['2.5L'] },
+  'Jeep': { 'Grand Cherokee':['3.6L Limited','5.7L'], 'Wrangler':['3.6L Sahara'], 'Compass':['2.4L'] },
+  'GMC': { 'Yukon':['5.3L','6.2L Denali'], 'Sierra':['5.3L'], 'Acadia':['3.6L'] },
+  'Infiniti': { 'QX80':['5.6L Luxe'], 'QX60':['3.5L'], 'Q50':['2.0T','3.0T'] },
+  'Suzuki': { 'Swift':['1.2L'], 'Vitara':['1.6L'], 'Jimny':['1.5L'] },
+};
+
+let selectedCar = null;
+const carState = { make:null, model:null, trim:null };
+
+function carStep() {
+  if (!carState.make)  return 'make';
+  if (!carState.model) return 'model';
+  if (!carState.trim)  return 'trim';
+  return 'done';
+}
+function carOptions() {
+  const s = carStep();
+  if (s === 'make')  return Object.keys(VEHICLES);
+  if (s === 'model') return Object.keys(VEHICLES[carState.make] || {});
+  if (s === 'trim')  return (VEHICLES[carState.make] || {})[carState.model] || [];
+  return [];
+}
+function carPlaceholder() {
+  const s = carStep();
+  return s === 'make' ? 'Select make…' : s === 'model' ? 'Select model…' : s === 'trim' ? 'Select trim…' : '';
+}
+function renderCarTags() {
+  const tags = document.getElementById('car-tags');
+  let html = '';
+  if (carState.make)  html += `<span class="car-tag">${carState.make}<span class="car-tag-x" onmousedown="removeCarTag(event,'make')">✕</span></span>`;
+  if (carState.model) html += `<span class="car-tag">${carState.model}<span class="car-tag-x" onmousedown="removeCarTag(event,'model')">✕</span></span>`;
+  if (carState.trim)  html += `<span class="car-tag">${carState.trim}<span class="car-tag-x" onmousedown="removeCarTag(event,'trim')">✕</span></span>`;
+  tags.innerHTML = html;
+  const input = document.getElementById('car-model-input');
+  input.placeholder = carPlaceholder();
+}
+function carRenderList(filter) {
+  const dd = document.getElementById('model-dropdown');
+  if (carStep() === 'done') { dd.classList.remove('open'); return; }
+  const term = (filter || '').toLowerCase().trim();
+  const opts = carOptions().filter(o => o.toLowerCase().includes(term));
+  dd.innerHTML = opts.length
+    ? opts.map(o => `<div class="sd-item" onmousedown="pickCarEl(event,this)">${o}</div>`).join('')
+    : '<div class="sd-item" style="color:var(--t3);cursor:default;">No matches</div>';
+  dd.classList.add('open');
+}
+function carOpen()  { document.getElementById('car-select-box').classList.add('focused'); carRenderList(''); }
+function carFilter(v){ document.getElementById('car-select-box').classList.add('focused'); carRenderList(v); }
+function carBlur()  {
+  setTimeout(() => {
+    document.getElementById('car-select-box').classList.remove('focused');
+    document.getElementById('model-dropdown').classList.remove('open');
+  }, 200);
+}
+function carBoxFocus(e) {
+  if (e.target.closest('.car-tag-x')) return;          // let the X handle its own click
+  if (e.target.id === 'car-model-input') return;
+  e.preventDefault();
+  document.getElementById('car-model-input').focus();
+}
+function pickCarEl(e, el) { e.preventDefault(); pickCarValue(el.textContent); }
+function pickCarValue(val) {
+  const s = carStep();
+  if (s === 'make')  carState.make = val;
+  else if (s === 'model') carState.model = val;
+  else if (s === 'trim')  carState.trim = val;
+  const input = document.getElementById('car-model-input');
+  input.value = '';
+  renderCarTags();
+  updateSelectedCar();
+  trackEvent('car_' + s + '_selected', val);
+  if (carStep() === 'done') {
+    document.getElementById('model-dropdown').classList.remove('open');
+    input.blur();
+  } else {
+    carRenderList('');
+    input.focus();
+  }
+}
+function removeCarTag(e, type) {
+  e.preventDefault();
+  if (type === 'make')  { carState.make = null; carState.model = null; carState.trim = null; }
+  else if (type === 'model') { carState.model = null; carState.trim = null; }
+  else if (type === 'trim')  { carState.trim = null; }
+  document.getElementById('car-model-input').value = '';
+  renderCarTags();
+  updateSelectedCar();
+  carRenderList('');
+  document.getElementById('car-select-box').classList.add('focused');
+  document.getElementById('car-model-input').focus();
+}
+function updateSelectedCar() {
+  const wrap = document.getElementById('model-wrap');
+  if (carState.make && carState.model) {
+    selectedCar = { make:carState.make, model:carState.model, trim:carState.trim || '' };
+    wrap.classList.remove('is-error');
+    document.getElementById('model-error').classList.remove('show');
+  } else {
+    selectedCar = null;
+  }
+}
+function carKey(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const first = document.querySelector('#model-dropdown .sd-item[onmousedown]');
+    if (first) pickCarValue(first.textContent);
+  } else if (e.key === 'Backspace' && !e.target.value) {
+    if (carState.trim)       removeCarTag(e, 'trim');
+    else if (carState.model) removeCarTag(e, 'model');
+    else if (carState.make)  removeCarTag(e, 'make');
+  }
+}
+
+/* ── CUSTOM DROPDOWNS (cdd) ── */
+const CDD = {
+  year:        { options: (function(){const a=[];const n=new Date().getFullYear();for(let y=n;y>=2000;y--)a.push(String(y));return a;})(), errId:'year-error', selected:'' },
+  nationality: { options:['UAE National','Indian','Pakistani','Egyptian','Filipino','British','American','Lebanese','Jordanian','Syrian','Bangladeshi','Sri Lankan','Nepalese','Other'], errId:null, selected:'' },
+  emirate:     { options:['Abu Dhabi','Dubai','Sharjah','Ajman','Ras Al Khaimah','Fujairah','Umm Al Quwain'], errId:null, selected:'' },
+  license:     { options:['Less than 1 year','1–2 years','2–3 years','3–5 years','5–10 years','More than 10 years'], errId:null, selected:'' },
+};
+const CDD_INPUT = { year:'vehicle-year', nationality:'nationality', emirate:'emirate', license:'license-held' };
+
+function cddRender(field, filter) {
+  const cfg = CDD[field];
+  const list = document.getElementById(field + '-list');
+  const term = (filter || '').toLowerCase().trim();
+  const matches = cfg.options.filter(o => o.toLowerCase().includes(term));
+  if (!matches.length) {
+    list.innerHTML = '<div class="sd-item" style="color:var(--t3);cursor:default;">No matches</div>';
+  } else {
+    list.innerHTML = matches.map(o => `<div class="sd-item" onmousedown="cddSelect('${field}', this)">${o}</div>`).join('');
+  }
+  list.classList.add('open');
+}
+function cddOpen(field) {
+  document.getElementById(field+'-field').classList.add('open');
+  cddRender(field, '');   // show all on focus
+}
+function cddFilter(field, val) {
+  document.getElementById(field+'-field').classList.add('open');
+  cddRender(field, val);
+}
+function cddSelect(field, el) {
+  const val = el.textContent;
+  const wrap = document.getElementById(field+'-field');
+  const input = document.getElementById(CDD_INPUT[field]);
+  CDD[field].selected = val;
+  input.value = val;
+  wrap.classList.add('has-value','is-valid');
+  wrap.classList.remove('is-error','open');
+  document.getElementById(field+'-list').classList.remove('open');
+  if (CDD[field].errId) document.getElementById(CDD[field].errId).classList.remove('show');
+}
+function cddBlur(field) {
+  setTimeout(() => {
+    const wrap = document.getElementById(field+'-field');
+    const input = document.getElementById(CDD_INPUT[field]);
+    wrap.classList.remove('open');
+    document.getElementById(field+'-list').classList.remove('open');
+    // revert to last valid selection (ignore stray typed text)
+    input.value = CDD[field].selected;
+    wrap.classList.toggle('has-value', !!CDD[field].selected);
+    wrap.classList.toggle('is-valid', !!CDD[field].selected);
+  }, 200);
+}
+function cddKey(field, e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const first = document.querySelector('#'+field+'-list .sd-item');
+    if (first && first.getAttribute('onmousedown')) cddSelect(field, first);
+  } else if (e.key === 'Escape') {
+    document.getElementById(field+'-field').classList.remove('open');
+    document.getElementById(field+'-list').classList.remove('open');
+  }
+}
+
+/* ── DOB MAX (must be 18+) ── */
+(function() {
+  const dob = document.getElementById('dob');
+  const d = new Date(); d.setFullYear(d.getFullYear() - 18);
+  dob.max = d.toISOString().split('T')[0];
+  dob.min = '1940-01-01';
+})();
+
+/* ── FIELD COMPLETION FEEDBACK ── */
+function onFieldChange(el, fieldId) {
+  const field = document.getElementById(fieldId);
+  if (!field) return;
+  const filled = !!el.value && el.value.trim() !== '';
+  field.classList.toggle('has-value', filled);
+  field.classList.toggle('is-valid', filled);
+  if (filled) { field.classList.remove('is-error'); }
+  const err = document.getElementById(fieldId.replace('-field','-error'));
+  if (err && filled) err.classList.remove('show');
+}
+
+/* ── PHONE INPUT + VALIDATION ── */
+function onPhoneInput(el) {
+  el.value = el.value.replace(/[^\d]/g,'');           // digits only
+  const field = document.getElementById('phone-field');
+  const valid = isValidUAEPhone(el.value);
+  field.classList.toggle('has-value', el.value.length > 0);
+  field.classList.toggle('is-valid', valid);
+  if (valid) {
+    field.classList.remove('is-error');
+    document.getElementById('phone-error').classList.remove('show');
+  }
+}
+function isValidUAEPhone(v) {
+  const d = v.replace(/\D/g,'');
+  // UAE mobile: 9 digits starting with 5 (e.g. 50/52/54/55/56/58), or 10 with leading 0
+  return /^5[0-9]{8}$/.test(d) || /^05[0-9]{8}$/.test(d);
+}
+
+/* ── FIELD ERROR HELPERS ── */
+function showError(fieldId, errId) {
+  const field = document.getElementById(fieldId);
+  field.classList.add('is-error','shake');
+  setTimeout(() => field.classList.remove('shake'), 350);
+  if (errId) document.getElementById(errId).classList.add('show');
+}
+
+/* ── VALIDATION ── */
+function validateForm() {
+  let firstInvalid = null;
+
+  // 1. Vehicle (required)
+  if (!selectedCar) {
+    const w = document.getElementById('model-wrap');
+    w.classList.add('is-error','shake');
+    setTimeout(() => w.classList.remove('shake'), 350);
+    document.getElementById('model-error').classList.add('show');
+    firstInvalid = firstInvalid || w;
+  }
+  // 2. Year (required)
+  if (!document.getElementById('vehicle-year').value) {
+    showError('year-field','year-error');
+    firstInvalid = firstInvalid || document.getElementById('year-field');
+  }
+  // 3. Phone (required + valid)
+  const phone = document.getElementById('phone');
+  if (!isValidUAEPhone(phone.value)) {
+    showError('phone-field','phone-error');
+    firstInvalid = firstInvalid || document.getElementById('phone-field');
+  }
+  return firstInvalid;
+}
+
+/* ── SUBMIT ── */
+function submitForm() {
+  const invalid = validateForm();
+  if (invalid) {
+    invalid.scrollIntoView({ behavior:'smooth', block:'center' });
+    trackEvent('form_validation_failed', 'missing_required');
+    return;
+  }
+
+  // Collect data
+  const data = {
+    vehicleType: vtype,
+    vehicle: selectedCar ? `${selectedCar.make} ${selectedCar.model} ${selectedCar.trim}` : '',
+    year: document.getElementById('vehicle-year').value,
+    spec: document.querySelector('input[name="spec"]:checked')?.value,
+    phone: '+971' + document.getElementById('phone').value.replace(/^0/,''),
+    name: document.getElementById('full-name').value,
+    email: document.getElementById('email').value,
+    nationality: document.getElementById('nationality').value,
+    dob: document.getElementById('dob').value,
+    emirate: document.getElementById('emirate').value,
+    licenseHeld: document.getElementById('license-held').value,
+    marketingOptIn: document.getElementById('marketing-cb').checked,
+  };
+  console.log('[Lead]', data);
+  trackEvent('form_submitted', 'complete');
+  if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { vehicle_type:vtype, vehicle:data.vehicle });
+
+  // Show success — toggle, DON'T destroy DOM (preserves analytics listeners)
+  document.querySelector('.form-card > div[style*="padding:18px"]').style.display = 'none';
+  document.querySelector('.step-indicator').style.display = 'none';
+  document.getElementById('success-state').style.display = 'block';
+  document.getElementById('sticky-cta').classList.remove('visible');
+  document.querySelector('.form-card').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+
+/* ── SCROLL TO FORM ── */
+function scrollToForm() {
+  const w = document.getElementById('form-wrapper');
+  if (w) { w.scrollIntoView({ behavior:'smooth', block:'start' }); setTimeout(() => window.scrollBy(0, -56), 350); }
+  trackEvent('scroll_to_form', 'cta_click');
+}
+
+/* ── STICKY CTA CLICK — scroll to form + highlight required fields red ── */
+function stickyCtaClick() {
+  trackEvent('sticky_cta_click', 'cta');
+  formCtaEngaged = true;            // from now on, only show when the form CTA is out of view
+  const invalid = validateForm();   // reddens empty required fields + shows errors
+  if (invalid) {
+    // bring the form into view, landing on the first field that needs input
+    const w = document.getElementById('form-wrapper');
+    if (w) w.scrollIntoView({ behavior:'smooth', block:'start' });
+    setTimeout(() => {
+      invalid.scrollIntoView({ behavior:'smooth', block:'center' });
+      updateStickyCta();
+    }, 450);
+  } else {
+    submitForm();   // everything filled — proceed
+  }
+  updateStickyCta();
+}
+
+/* ── ANALYTICS ── */
+function trackEvent(action, label) {
+  if (typeof gtag !== 'undefined') gtag('event', action, { event_category:'car_insurance', event_label:label });
+  console.log('[Analytics]', action, label);
+}
+
+/* ── STICKY HEADER + CTA ── */
+const header = document.getElementById('site-header');
+const stickyCta = document.getElementById('sticky-cta');
+let keyboardOpen = false;
+let formCtaEngaged = false;   // becomes true after the user taps the sticky CTA
+
+function updateStickyCta() {
+  const success = document.getElementById('success-state');
+  const submitted = success && success.style.display === 'block';
+  if (submitted || keyboardOpen) { stickyCta.classList.remove('visible'); return; }
+
+  // Show only when the form's own submit button is out of the viewport
+  // (and the user has actually scrolled a little so it never flashes at the very top)
+  const formBtn = document.getElementById('submit-btn');
+  const r = formBtn.getBoundingClientRect();
+  const formBtnInView = r.top < window.innerHeight && r.bottom > 0;
+  const show = !formBtnInView && window.scrollY > 120;
+  stickyCta.classList.toggle('visible', show);
+}
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 10);
+  updateStickyCta();
+}, { passive:true });
+
+/* Hide sticky CTA while typing (prevents overlap with mobile keyboard) */
+document.querySelectorAll('#form-wrapper input, #form-wrapper select').forEach(el => {
+  el.addEventListener('focus', () => { keyboardOpen = true; updateStickyCta(); });
+  el.addEventListener('blur', () => { keyboardOpen = false; setTimeout(updateStickyCta, 150); });
+});
+
+/* ── REVIEWS ── */
+function scrollReviews(dir) {
+  document.getElementById('reviews-track').scrollBy({ left: dir * 310, behavior:'smooth' });
+}
+
+/* ── FAQ ── */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const body = item.querySelector('.faq-body');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-body').classList.remove('open'); });
+  if (!isOpen) { item.classList.add('open'); body.classList.add('open'); }
+}
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold:0.08, rootMargin:'0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── TICKER PAUSE ── */
+const ticker = document.querySelector('.ticker-inner');
+document.addEventListener('visibilitychange', () => {
+  if (ticker) ticker.style.animationPlayState = document.hidden ? 'paused' : 'running';
+});
+
+</script>
+</body>
+</html>
